@@ -1,0 +1,82 @@
+/* Create Studio Canvas Editor Styles */
+.studio-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 300px;
+  height: calc(100vh - 65px);
+  overflow: hidden;
+  background-color: var(--bg-main);
+}
+
+@media (max-width: 1024px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.studio-sidebar {
+  background-color: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.studio-canvas-area {
+  background-color: #05070a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: auto;
+  padding: 24px;
+}
+
+.studio-properties {
+  background-color: var(--bg-card);
+  border-left: 1px solid var(--border-color);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.canvas-container {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  border-radius: var(--radius-sm);
+  position: relative;
+  background: #ffffff;
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.canvas-element {
+  position: absolute;
+  cursor: move;
+  border: 1px dashed transparent;
+  transition: border-color 0.15s ease;
+}
+
+.canvas-element.selected {
+  border-color: var(--accent-primary);
+  outline: 2px solid var(--accent-primary);
+}
+
+.template-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  cursor: pointer;
+  background: var(--bg-main);
+  transition: all 0.2s ease;
+}
+
+.template-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
