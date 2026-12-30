@@ -1,3 +1,4 @@
+import { workspace, profile as activeProfile } from '../workspace'
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type {
   CreatorProfile,
@@ -60,37 +61,39 @@ interface CreatorContextType {
 const CreatorContext = createContext<CreatorContextType | undefined>(undefined);
 
 export const CreatorProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // LocalStorage initialization with fallbacks
+  const account = activeProfile()
   const [profile, setProfile] = useState<CreatorProfile>(() => {
-    const saved = localStorage.getItem('creatoros_profile');
-    return saved ? JSON.parse(saved) : INITIAL_CREATOR_PROFILE;
+    const saved = workspace.getItem('creatoros_profile');
+    return saved ? JSON.parse(saved) : account ? { ...INITIAL_CREATOR_PROFILE, id: account.id, name: account.name,
+      handle: account.name.replace(/[^a-z0-9]/g,''), bio: '', avatar: '', currentMonthlyRevenue: 0,
+      previousMonthlyRevenue: 0, connectedPlatforms: INITIAL_CREATOR_PROFILE.connectedPlatforms.map(p => ({...p, connected: false, handle: '', followers: 0})) } : INITIAL_CREATOR_PROFILE;
   });
 
   const [products, setProducts] = useState<Product[]>(() => {
-    const saved = localStorage.getItem('creatoros_products');
-    return saved ? JSON.parse(saved) : INITIAL_PRODUCTS;
+    const saved = workspace.getItem('creatoros_products');
+    return saved ? JSON.parse(saved) : account ? [] : INITIAL_PRODUCTS;
   });
 
   const [content, setContent] = useState<ContentItem[]>(() => {
-    const saved = localStorage.getItem('creatoros_content');
-    return saved ? JSON.parse(saved) : INITIAL_CONTENT;
+    const saved = workspace.getItem('creatoros_content');
+    return saved ? JSON.parse(saved) : account ? [] : INITIAL_CONTENT;
   });
 
   const [customers, setCustomers] = useState<Customer[]>(() => {
-    const saved = localStorage.getItem('creatoros_customers');
-    return saved ? JSON.parse(saved) : INITIAL_CUSTOMERS;
+    const saved = workspace.getItem('creatoros_customers');
+    return saved ? JSON.parse(saved) : account ? [] : INITIAL_CUSTOMERS;
   });
 
   const [orders, setOrders] = useState<Order[]>(() => {
-    const saved = localStorage.getItem('creatoros_orders');
-    return saved ? JSON.parse(saved) : INITIAL_ORDERS;
+    const saved = workspace.getItem('creatoros_orders');
+    return saved ? JSON.parse(saved) : account ? [] : INITIAL_ORDERS;
   });
 
   const [pillars] = useState<ContentPillar[]>(INITIAL_PILLARS);
 
   const [tasks, setTasks] = useState<TodayTask[]>(() => {
-    const saved = localStorage.getItem('creatoros_tasks');
-    return saved ? JSON.parse(saved) : INITIAL_TODAY_TASKS;
+    const saved = workspace.getItem('creatoros_tasks');
+    return saved ? JSON.parse(saved) : account ? [] : INITIAL_TODAY_TASKS;
   });
 
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
@@ -101,27 +104,27 @@ export const CreatorProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Persistence hooks
   useEffect(() => {
-    localStorage.setItem('creatoros_profile', JSON.stringify(profile));
+    workspace.setItem('creatoros_profile', JSON.stringify(profile));
   }, [profile]);
 
   useEffect(() => {
-    localStorage.setItem('creatoros_products', JSON.stringify(products));
+    workspace.setItem('creatoros_products', JSON.stringify(products));
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem('creatoros_content', JSON.stringify(content));
+    workspace.setItem('creatoros_content', JSON.stringify(content));
   }, [content]);
 
   useEffect(() => {
-    localStorage.setItem('creatoros_customers', JSON.stringify(customers));
+    workspace.setItem('creatoros_customers', JSON.stringify(customers));
   }, [customers]);
 
   useEffect(() => {
-    localStorage.setItem('creatoros_orders', JSON.stringify(orders));
+    workspace.setItem('creatoros_orders', JSON.stringify(orders));
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem('creatoros_tasks', JSON.stringify(tasks));
+    workspace.setItem('creatoros_tasks', JSON.stringify(tasks));
   }, [tasks]);
 
   // Profile update
